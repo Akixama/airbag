@@ -1,0 +1,45 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600&family=Geist+Mono:wght@500&display=swap">
+<style>
+  html,body{margin:0;width:1500px;height:500px;overflow:hidden;background:#0c0d10}
+  .wrap{position:relative;width:1500px;height:500px}
+  svg{position:absolute;inset:0}
+  .txt{position:absolute;left:96px;top:118px;width:620px;font-family:Geist,system-ui,sans-serif;color:#eceef2}
+  .eyebrow{display:flex;align-items:center;gap:12px;font-size:22px;color:#a2a6ae;font-weight:500}
+  .eyebrow svg{position:static;width:26px;height:26px}
+  h1{margin:22px 0 0;font-size:60px;line-height:1.02;letter-spacing:-.035em;font-weight:600}
+  h1 span{color:#f5c518}
+  .foot{position:absolute;right:64px;top:40px;font-family:"Geist Mono",monospace;font-size:18px;color:#6a6e77}
+</style></head>
+<body><div class="wrap">
+<svg id="chart" width="1500" height="500" viewBox="0 0 1500 500"></svg>
+<div class="txt">
+  <div class="eyebrow"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="#eceef2" stroke-width="1.5"/><path d="M12 12V1.5A10.5 10.5 0 0 1 22.5 12Z" fill="#f5c518"/><path d="M12 12v10.5A10.5 10.5 0 0 1 1.5 12Z" fill="#f5c518"/></svg>Airbag · liquidation cover for Hyperliquid perps</div>
+  <h1>When you get liquidated,<br><span>the bag goes off.</span></h1>
+</div>
+<div class="foot">airbag-cover.vercel.app</div>
+</div>
+<script>
+// A price line drifting, then falling onto its liquidation line, where the airbag inflates.
+let a=7;const r=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const x0=760,x1=1230,liq=372,pts=[];let y=210,v=0;
+for(let x=x0;x<=x1;x+=3){const k=(x-x0)/(x1-x0);const target=k<.55?200+Math.sin(k*9)*28:200+(liq-200)*Math.pow((k-.55)/.45,1.6);v=v*.6+(target-y)*.25+(r()-.5)*9;y+=v;pts.push([x,y])}
+pts[pts.length-1][1]=liq;
+const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+const hx=x1,hy=liq;
+document.getElementById('chart').innerHTML=`
+<defs>
+  <linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#eceef2" stop-opacity="0"/><stop offset=".25" stop-color="#eceef2" stop-opacity=".95"/></linearGradient>
+  <linearGradient id="bag" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f5c518" stop-opacity=".95"/><stop offset="1" stop-color="#f5c518" stop-opacity=".08"/></linearGradient>
+</defs>
+${[1,2,3,4].map(i=>`<line x1="740" x2="1500" y1="${i*100+.5}" y2="${i*100+.5}" stroke="#eceef2" stroke-opacity=".05"/>`).join('')}
+<line x1="1000" x2="1500" y1="${liq}" y2="${liq}" stroke="#f5c518" stroke-opacity=".5" stroke-dasharray="4 7" stroke-width="1.5"/>
+<text x="1004" y="${liq-12}" font-family="Geist Mono, monospace" font-size="17" fill="#f5c518" fill-opacity=".75">liquidation</text>
+<path d="${d}" fill="none" stroke="url(#fade)" stroke-width="2.6" stroke-linejoin="round"/>
+<ellipse cx="${hx}" cy="${hy+38}" rx="96" ry="38" fill="url(#bag)"/>
+<path d="M${hx-96} ${hy+38}A96 38 0 0 1 ${hx+96} ${hy+38}" fill="none" stroke="#ffe278" stroke-opacity=".75" stroke-width="1.5"/>
+<g transform="translate(${hx} ${hy})"><circle r="10" fill="#0c0d10" stroke="#eceef2" stroke-width="2"/><path d="M0 0V-10A10 10 0 0 1 10 0Z" fill="#f5c518"/><path d="M0 0V10A10 10 0 0 1-10 0Z" fill="#f5c518"/></g>
+<text x="${hx+24}" y="${hy-22}" font-family="Geist Mono, monospace" font-size="26" font-weight="500" fill="#f5c518">+$1,000 back</text>`;
+</script>
+</body></html>

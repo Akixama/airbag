@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;width:1024px;height:1024px;overflow:hidden}
+  body{background:#0c0d10;display:grid;place-items:center}
+  body.clear{background:transparent}
+  svg{width:640px;height:640px;display:block}
+</style></head>
+<body>
+<!-- Airbag mark: a crash-test target. Two yellow quarters, an off-white ring. -->
+<svg viewBox="0 0 24 24" aria-label="Airbag">
+  <circle cx="12" cy="12" r="10.5" fill="#0c0d10"/>
+  <path d="M12 12V2.25A9.75 9.75 0 0 1 21.75 12Z" fill="#f5c518"/>
+  <path d="M12 12v9.75A9.75 9.75 0 0 1 2.25 12Z" fill="#f5c518"/>
+  <circle cx="12" cy="12" r="10.5" fill="none" stroke="#eceef2" stroke-width="1.5"/>
+</svg>
+<script>if(location.hash==='#clear')document.body.className='clear'</script>
+</body></html>

@@ -1,0 +1,18 @@
+{
+  "name": "airbag-keeper",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "node index.js",
+    "once": "node index.js --once",
+    "dry": "set DRY_RUN=1&& node index.js --once",
+    "testnet": "set ENV_FILE=.env.testnet&& node index.js",
+    "testnet:once": "set ENV_FILE=.env.testnet&& node index.js --once"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ethers": "^6.13.4"
+  }
+}
